@@ -1,9 +1,0 @@
-# Docs by LangChain
-
-> Example llms.txt index. Follow each `/_llms/` link until you reach `.md` pages.
-> The live index for this project is `llms.txt`.
-
-## Indexes
-
-- [AGENT RUNTIME / Build / Python](https://docs.langchain.com/_llms/agent-runtime/build/python.txt): Overview, LangChain, LangGraph, Integrations, Reference.
-- [AGENT RUNTIME / Build / TypeScript](https://docs.langchain.com/_llms/agent-runtime/build/type-script.txt): LangChain, LangGraph, Integrations, Reference.
