@@ -26,9 +26,16 @@ ssl_context = ssl.create_default_context(cafile=certifi.where())
 os.environ["SSL_CERT_FILE"] = certifi.where()
 os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 
+routerai_api_key = os.getenv("ROUTERAI_API_KEY")
+if not routerai_api_key:
+    raise RuntimeError(
+        "ROUTERAI_API_KEY is not set. Add it to your environment or .env file "
+        "before creating embeddings."
+    )
+
 embeddings = OpenAIEmbeddings(
     model="openai/text-embedding-3-small",
-    api_key=os.getenv("ROUTERAI_API_KEY"),
+    api_key=routerai_api_key,
     base_url="https://routerai.ru/api/v1",
     show_progress_bar=False,
     chunk_size=50,
@@ -116,14 +123,56 @@ async def async_extract(url_batches: List[List[str]]) -> List[Document]:
     log_success(f"Total documents extracted: {len(all_docs)}")
     return all_docs
 
+def split_documents(documents: List[Document]) -> List[Document]:
+    """Split extracted pages into overlapping chunks for the vector store."""
+    log_header("DOCUMENT SPLITTING PHASE")
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=4000, chunk_overlap=200)
+    chunks = text_splitter.split_documents(documents)
+    log_success(f"Split {len(documents)} documents into {len(chunks)} chunks")
+    return chunks
+
+async def index_documents(documents: List[Document], batch_size: int = 50) -> None:
+    """Add document chunks to the Pinecone vector store."""
+    log_header("VECTOR STORAGE PHASE")
+    batches = [
+        documents[i : i + batch_size] for i in range(0, len(documents), batch_size)
+    ]
+    log_info(f"Indexing {len(documents)} chunks in {len(batches)} batches")
+
+    async def add_batch(batch: List[Document], batch_num: int) -> None:
+        await vectorstore.aadd_documents(batch)
+        log_success(
+            f"Indexed batch {batch_num}/{len(batches)} ({len(batch)} chunks)"
+        )
+
+    results = await asyncio.gather(
+        *(add_batch(batch, i + 1) for i, batch in enumerate(batches)),
+        return_exceptions=True,
+    )
+    failures = [result for result in results if isinstance(result, Exception)]
+    for batch_num, result in enumerate(results, start=1):
+        if isinstance(result, Exception):
+            log_error(f"Failed to index batch {batch_num}: {result}")
+    if failures:
+        raise RuntimeError(
+            f"Failed to index {len(failures)} of {len(batches)} batches"
+        ) from failures[0]
+    log_success(f"Indexed {len(documents)} chunks into Pinecone")
+
 async def main():
-    """Main function to orchestrate the extraction process."""
+    """Extract documentation, split it, and store it in the vector index."""
     log_header("INGESTION PROCESS STARTED")
     urls = get_documentation_urls()
     log_info(f"Found {len(urls)} documentation URLs")
     url_batches = chunk_urls(urls)
     log_info(f"Split into {len(url_batches)} batches")
     docs = await async_extract(url_batches)
+    if not docs:
+        log_warning("No documents extracted; nothing to index")
+        return
+    chunks = split_documents(docs)
+    await index_documents(chunks)
+    log_success("Ingestion process completed")
 
 if __name__ == "__main__":
     asyncio.run(main())
