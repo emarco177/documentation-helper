@@ -1,0 +1,294 @@
+{
+    "name": "LangGraph",
+    "inputs": {
+        "messages": [
+            {
+                "content": "what are deep agents?",
+                "role": "user"
+            }
+        ]
+    },
+    "inputs_preview": "user: what are deep agents?",
+    "run_type": "chain",
+    "start_time": "2026-12-07T18:33:54.104478",
+    "end_time": "2026-12-07T18:34:08.299527",
+    "extra": {
+        "metadata": {
+            "LANGSMITH_PROJECT": "coursera-agentic-rag-example-trace",
+            "ls_integration": "langchain_create_agent",
+            "ls_run_depth": 0
+        },
+        "runtime": {
+            "langchain_core_version": "1.8.4",
+            "langchain_version": "1.5.2",
+            "library": "langchain-core",
+            "library_version": "1.8.4",
+            "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+            "py_implementation": "CPython",
+            "runtime": "python",
+            "runtime_version": "3.13.2",
+            "sdk": "langsmith-py",
+            "sdk_version": "0.16.0"
+        }
+    },
+    "error": null,
+    "execution_order": 1,
+    "serialized": null,
+    "outputs": {
+        "messages": [
+            {
+                "content": "what are deep agents?",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "human",
+                "id": "7febfd68-9abf-4ecd-a1da-a9ab8a59f40c"
+            },
+            {
+                "content": "",
+                "additional_kwargs": {
+                    "refusal": null
+                },
+                "response_metadata": {
+                    "token_usage": {
+                        "completion_tokens": 26,
+                        "prompt_tokens": 198,
+                        "total_tokens": 224,
+                        "completion_tokens_details": {
+                            "accepted_prediction_tokens": 0,
+                            "audio_tokens": 0,
+                            "reasoning_tokens": 0,
+                            "rejected_prediction_tokens": 0,
+                            "text_tokens": null
+                        },
+                        "prompt_tokens_details": {
+                            "audio_tokens": 0,
+                            "cache_write_tokens": null,
+                            "cached_tokens": 0,
+                            "image_tokens": null,
+                            "text_tokens": null
+                        }
+                    },
+                    "model_provider": "openai",
+                    "model_name": "gpt-5.2-2025-12-11",
+                    "system_fingerprint": null,
+                    "id": "chatcmpl-EsXp64nxMXRhy55b1r1iBAI4dWZcz",
+                    "service_tier": "default",
+                    "finish_reason": "tool_calls",
+                    "logprobs": null,
+                    "normalized_finish_reason": "tool_call"
+                },
+                "type": "ai",
+                "id": "lc_run--01a251c8-a6e3-753a-a1c1-9677da40be00-0",
+                "tool_calls": [
+                    {
+                        "name": "retrieve_context",
+                        "args": {
+                            "query": "LangChain \"Deep Agents\" what are deep agents"
+                        },
+                        "id": "call_gnIEWwZJSd5IuT9z8erVsK6o",
+                        "type": "tool_call"
+                    }
+                ],
+                "invalid_tool_calls": [],
+                "usage_metadata": {
+                    "input_tokens": 198,
+                    "output_tokens": 26,
+                    "total_tokens": 224,
+                    "input_token_details": {
+                        "audio": 0,
+                        "cache_read": 0
+                    },
+                    "output_token_details": {
+                        "audio": 0,
+                        "reasoning": 0
+                    }
+                }
+            },
+            {
+                "content": "Source: https://docs.langchain.com/oss/python/deepagents/overview.md\n\nContent: For more information, see [Human-in-the-loop](https://docs.langchain.com/oss/python/deepagents/human-in-the-loop.md).\n\n## Get started\n\n> [card] [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md)\n>\n> Build deep agents with managed deployment infrastructure\n\n> [card] [SDK quickstart](https://docs.langchain.com/oss/python/deepagents/quickstart.md)\n>\n> The same deep agents harness, self-hosted\n\n> [card] [Customization](https://docs.langchain.com/oss/python/deepagents/customization.md)\n>\n> Learn about SDK customization options\n\n> [card] [Code](https://docs.langchain.com/oss/deepagents/code/overview.md)\n>\n> Use Deep Agents Code\n\n> [card] [ACP](https://docs.langchain.com/oss/python/deepagents/acp.md)\n>\n> Use deep agents in code editors with ACP\n\n> [card] [Reference](https://reference.langchain.com/python/deepagents/)\n>\n> See the `deepagents` API reference\n\n***\n\n[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.\n\n[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/overview.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).\n\n```\n\nSource: https://docs.langchain.com/oss/python/concepts/products.md\n\nContent: workflows that combine deterministic and agentic steps. * You need production-ready infrastructure for agent deployment. ## Agent harnesses (like the Deep Agents SDK) Agent harnesses are opinionated, batteries-included frameworks with built-in tools and capabilities for building sophisticated, long-running agents. Supported tools may include: * \\*\\*Planning capabilities\\*\\*: Track multiple tasks with a to-do list. * \\*\\*Task delegation\\*\\*: Delegate work and keep context clean with subagents. * \\*\\*File system\\*\\*: Read and write access to files on different pluggable storage backends. * \\*\\*Token management\\*\\*: Conversation history summarization and large tool result eviction. The \\[Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md) builds on top of LangGraph and adds planning capabilities, file systems for context management, the ability to spawn subagents, and more. Deep Agents is designed for complex, multi-step tasks that require planning and decomposition. Example tasks include working with search results, scripts, and other artifacts in state. Other examples of agent harnesses include \\[Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview), \\[Manus](https://manus.im/), and other coding CLIs. ### When to use Deep Agents Use Deep Agents when: * You are building agents that run over long time periods. * You are building agents that need to handle complex, multi-step tasks. * You want to use predefined tools, such as filesystem operations, bash execution, and automated context engineering. * You want to use predefined prompts and subagents. Start with \\[Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) to run that harness in production without managing infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the \\[Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom \\[Agent Server](https://docs.langchain.com/langsmith/agent-server.md). ## Feature comparison While you can accomplish similar tasks with LangChain, LangGraph, and Deep Agents, the level at which you integrate them differ: | Feature | LangGraph | LangChain | Deep Agents | | - | - | - | - | | Short-term memory | \\[Short-term memory](https://docs.langchain.com/oss/python/langgraph/add-memory.md#add-short-term-memory) | \\[Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory.md) | \\[\\`StateBackend\\`](https://docs.langchain.com/oss/python/deepagents/backends#statebackend) | | Long-term memory | \\[Long-term memory](https://docs.langchain.com/oss/python/langgraph/add-memory.md#add-long-term-memory) | \\[Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory.md) | \\[Long-term memory](https://docs.langchain.com/oss/python/deepagents/memory.md) | | Skills | - | \\[Multi-agent skills](https://docs.langchain.com/oss/python/langchain/multi-agent/skills.md) | \\[Skills](https://docs.langchain.com/oss/python/deepagents/skills.md) | | Subagents | \\[Subgraphs](https://docs.langchain.com/oss/python/langgraph/use-subgraphs.md) | \\[Multi-agent subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents.md) | \\[Subagents](https://docs.langchain.com/oss/python/deepagents/subagents.md) | | Human-in-the-loop | \\[Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts.md) | \\[Human-in-the-loop middleware](https://docs.langchain.com/oss/python/langchain/human-in-the-loop.md) | \\[\\`interrupt\\_on\\` parameter](https://docs.langchain.com/oss/python/deepagents/harness#human-in-the-loop) | | Streaming | \\[Streaming](https://docs.langchain.com/oss/python/langgraph/streaming.md) | \\[Agent Streaming](https://docs.langchain.com/oss/python/langchain/event-streaming.md) | \\[Streaming](https://docs.langchain.com/oss/python/deepagents/event-streaming.md) | ## Learn more *\n\nSource: https://docs.langchain.com/oss/python/deepagents/comparison.md\n\nContent: the agent in a long-lived container and \\[use a remote sandbox as a tool](https://www.langchain.com/blog/the-two-patterns-by-which-agents-connect-sandboxes), executing commands over the network. * Swap in a virtual filesystem for tests, or a custom backend for your own infrastructure. With \\[Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-sandboxes.md), LangSmith owns the sandbox lifecycle. You declare a sandbox in the project; the managed runtime creates it, snapshots it, and stops it when idle. ### Multi-tenancy When you put your application into production, you generally expose it to many end users and must isolate the environment for each user. In Claude Agent SDK, the SDK ties the agent to its sandbox. To give each user an isolated execution environment, you must build an API wrapper that spins up a sandbox per user, tracks which sandbox belongs to whom, and tears it down afterwards. Deep Agents handles this directly: configure a sandbox \\[per user or per assistant](https://docs.langchain.com/oss/python/deepagents/going-to-production#lifecycle) in the harness, with scoped threads, run history, and \\[RBAC](https://docs.langchain.com/oss/python/deepagents/going-to-production#role-based-access-control) included. If you use \\[LangSmith Sandbox](https://docs.langchain.com/langsmith/sandbox-auth-proxy.md), you also get an auth proxy out of the box so end users can call third-party APIs from the sandbox without you provisioning credentials per user. Managed Deep Agents builds on that with managed \\[identity](https://docs.langchain.com/langsmith/python/managed-deep-agents-identity.md) for callers and \\[connections](https://docs.langchain.com/langsmith/python/managed-deep-agents-connections.md) that run OAuth, so end users authorize their own accounts instead of you storing credentials for each one. ### A production agent server To expose a \\[self-hosted Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting) app to end users, you write your own HTTP/WebSocket or SSE server that invokes the agent, streams tokens back, and manages conversation threads. That server is yours to build, operate, and secure. Deep Agents deployments include an \\[agent server](https://docs.langchain.com/langsmith/agent-server.md) out of the box: streaming endpoints, thread management, run history, webhooks, and \\[authentication](https://docs.langchain.com/langsmith/auth.md). With Managed Deep Agents, every deployment runs on Agent Server without you operating it. You get the Agent Server API, threads, runs, streaming, and the \\[MCP endpoint](https://docs.langchain.com/langsmith/python/managed-deep-agents-mcp-endpoint.md). See \\[Managed Deep Agents overview](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md). ### Managed cloud or self-hosted Claude Agent SDK deployments are \\[self-hosted](https://code.claude.com/docs/en/agent-sdk/hosting). The SDK and \\[Claude managed agents](https://platform.claude.com/docs/en/managed-agents/overview) are separate products. Code written against the SDK does not deploy directly to the managed offering. Deep Agents runs in two modes, and your tools, middleware, and subagents carry over unchanged between them: * \\*\\*Managed:\\** create, run, and operate deep agents with \\[Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) in LangSmith. The managed runtime owns the backend, store, and checkpointer. Instructions, skills, and memory live in project files and \\[Context Hub](https://docs.langchain.com/langsmith/python/managed-deep-agents-context-hub.md). See \\[Relationship to Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md#relationship-to-deep-agents). * \\*\\*Self-hosted:\\** run the \\[Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md#self-host-with-the-sdk) yourself, or use \\[\\`langgraph\n\nSource: https://docs.langchain.com/oss/python/langchain/philosophy.md\n\nContent: filesystem with pluggable backends (in-memory, disk, LangGraph store, sandboxes), and subagent spawning for context isolation. Use Deep Agents for more autonomous agents with predefined tools; use LangChain for full control over your agent architecture. \\*\\** \\[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers. \\[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/philosophy.mdx) or \\[file an issue](https://github.com/langchain-ai/docs/issues/new/choose).",
+                "additional_kwargs": {},
+                "response_metadata": {},
+                "type": "tool",
+                "name": "retrieve_context",
+                "id": "a65ddc06-b423-4ed2-9e76-223ceea5104f",
+                "tool_call_id": "call_gnIEWwZJSd5IuT9z8erVsK6o",
+                "artifact": [
+                    {
+                        "id": "f0627389-3ee0-488d-8ee3-8507075395ad",
+                        "metadata": {
+                            "source": "https://docs.langchain.com/oss/python/deepagents/overview.md"
+                        },
+                        "page_content": "For more information, see [Human-in-the-loop](https://docs.langchain.com/oss/python/deepagents/human-in-the-loop.md).\n\n## Get started\n\n> [card] [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md)\n>\n> Build deep agents with managed deployment infrastructure\n\n> [card] [SDK quickstart](https://docs.langchain.com/oss/python/deepagents/quickstart.md)\n>\n> The same deep agents harness, self-hosted\n\n> [card] [Customization](https://docs.langchain.com/oss/python/deepagents/customization.md)\n>\n> Learn about SDK customization options\n\n> [card] [Code](https://docs.langchain.com/oss/deepagents/code/overview.md)\n>\n> Use Deep Agents Code\n\n> [card] [ACP](https://docs.langchain.com/oss/python/deepagents/acp.md)\n>\n> Use deep agents in code editors with ACP\n\n> [card] [Reference](https://reference.langchain.com/python/deepagents/)\n>\n> See the `deepagents` API reference\n\n***\n\n[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.\n\n[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/overview.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).\n\n```",
+                        "type": "Document"
+                    },
+                    {
+                        "id": "1deeb2e4-e86d-4c02-875b-a9cfccbac8d3",
+                        "metadata": {
+                            "source": "https://docs.langchain.com/oss/python/concepts/products.md"
+                        },
+                        "page_content": "workflows that combine deterministic and agentic steps. * You need production-ready infrastructure for agent deployment. ## Agent harnesses (like the Deep Agents SDK) Agent harnesses are opinionated, batteries-included frameworks with built-in tools and capabilities for building sophisticated, long-running agents. Supported tools may include: * \\*\\*Planning capabilities\\*\\*: Track multiple tasks with a to-do list. * \\*\\*Task delegation\\*\\*: Delegate work and keep context clean with subagents. * \\*\\*File system\\*\\*: Read and write access to files on different pluggable storage backends. * \\*\\*Token management\\*\\*: Conversation history summarization and large tool result eviction. The \\[Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md) builds on top of LangGraph and adds planning capabilities, file systems for context management, the ability to spawn subagents, and more. Deep Agents is designed for complex, multi-step tasks that require planning and decomposition. Example tasks include working with search results, scripts, and other artifacts in state. Other examples of agent harnesses include \\[Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview), \\[Manus](https://manus.im/), and other coding CLIs. ### When to use Deep Agents Use Deep Agents when: * You are building agents that run over long time periods. * You are building agents that need to handle complex, multi-step tasks. * You want to use predefined tools, such as filesystem operations, bash execution, and automated context engineering. * You want to use predefined prompts and subagents. Start with \\[Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) to run that harness in production without managing infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the \\[Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom \\[Agent Server](https://docs.langchain.com/langsmith/agent-server.md). ## Feature comparison While you can accomplish similar tasks with LangChain, LangGraph, and Deep Agents, the level at which you integrate them differ: | Feature | LangGraph | LangChain | Deep Agents | | - | - | - | - | | Short-term memory | \\[Short-term memory](https://docs.langchain.com/oss/python/langgraph/add-memory.md#add-short-term-memory) | \\[Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory.md) | \\[\\`StateBackend\\`](https://docs.langchain.com/oss/python/deepagents/backends#statebackend) | | Long-term memory | \\[Long-term memory](https://docs.langchain.com/oss/python/langgraph/add-memory.md#add-long-term-memory) | \\[Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory.md) | \\[Long-term memory](https://docs.langchain.com/oss/python/deepagents/memory.md) | | Skills | - | \\[Multi-agent skills](https://docs.langchain.com/oss/python/langchain/multi-agent/skills.md) | \\[Skills](https://docs.langchain.com/oss/python/deepagents/skills.md) | | Subagents | \\[Subgraphs](https://docs.langchain.com/oss/python/langgraph/use-subgraphs.md) | \\[Multi-agent subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents.md) | \\[Subagents](https://docs.langchain.com/oss/python/deepagents/subagents.md) | | Human-in-the-loop | \\[Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts.md) | \\[Human-in-the-loop middleware](https://docs.langchain.com/oss/python/langchain/human-in-the-loop.md) | \\[\\`interrupt\\_on\\` parameter](https://docs.langchain.com/oss/python/deepagents/harness#human-in-the-loop) | | Streaming | \\[Streaming](https://docs.langchain.com/oss/python/langgraph/streaming.md) | \\[Agent Streaming](https://docs.langchain.com/oss/python/langchain/event-streaming.md) | \\[Streaming](https://docs.langchain.com/oss/python/deepagents/event-streaming.md) | ## Learn more *",
+                        "type": "Document"
+                    },
+                    {
+                        "id": "f06111ba-a287-4702-bdf3-ff44982fde21",
+                        "metadata": {
+                            "source": "https://docs.langchain.com/oss/python/deepagents/comparison.md"
+                        },
+                        "page_content": "the agent in a long-lived container and \\[use a remote sandbox as a tool](https://www.langchain.com/blog/the-two-patterns-by-which-agents-connect-sandboxes), executing commands over the network. * Swap in a virtual filesystem for tests, or a custom backend for your own infrastructure. With \\[Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-sandboxes.md), LangSmith owns the sandbox lifecycle. You declare a sandbox in the project; the managed runtime creates it, snapshots it, and stops it when idle. ### Multi-tenancy When you put your application into production, you generally expose it to many end users and must isolate the environment for each user. In Claude Agent SDK, the SDK ties the agent to its sandbox. To give each user an isolated execution environment, you must build an API wrapper that spins up a sandbox per user, tracks which sandbox belongs to whom, and tears it down afterwards. Deep Agents handles this directly: configure a sandbox \\[per user or per assistant](https://docs.langchain.com/oss/python/deepagents/going-to-production#lifecycle) in the harness, with scoped threads, run history, and \\[RBAC](https://docs.langchain.com/oss/python/deepagents/going-to-production#role-based-access-control) included. If you use \\[LangSmith Sandbox](https://docs.langchain.com/langsmith/sandbox-auth-proxy.md), you also get an auth proxy out of the box so end users can call third-party APIs from the sandbox without you provisioning credentials per user. Managed Deep Agents builds on that with managed \\[identity](https://docs.langchain.com/langsmith/python/managed-deep-agents-identity.md) for callers and \\[connections](https://docs.langchain.com/langsmith/python/managed-deep-agents-connections.md) that run OAuth, so end users authorize their own accounts instead of you storing credentials for each one. ### A production agent server To expose a \\[self-hosted Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting) app to end users, you write your own HTTP/WebSocket or SSE server that invokes the agent, streams tokens back, and manages conversation threads. That server is yours to build, operate, and secure. Deep Agents deployments include an \\[agent server](https://docs.langchain.com/langsmith/agent-server.md) out of the box: streaming endpoints, thread management, run history, webhooks, and \\[authentication](https://docs.langchain.com/langsmith/auth.md). With Managed Deep Agents, every deployment runs on Agent Server without you operating it. You get the Agent Server API, threads, runs, streaming, and the \\[MCP endpoint](https://docs.langchain.com/langsmith/python/managed-deep-agents-mcp-endpoint.md). See \\[Managed Deep Agents overview](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md). ### Managed cloud or self-hosted Claude Agent SDK deployments are \\[self-hosted](https://code.claude.com/docs/en/agent-sdk/hosting). The SDK and \\[Claude managed agents](https://platform.claude.com/docs/en/managed-agents/overview) are separate products. Code written against the SDK does not deploy directly to the managed offering. Deep Agents runs in two modes, and your tools, middleware, and subagents carry over unchanged between them: * \\*\\*Managed:\\** create, run, and operate deep agents with \\[Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) in LangSmith. The managed runtime owns the backend, store, and checkpointer. Instructions, skills, and memory live in project files and \\[Context Hub](https://docs.langchain.com/langsmith/python/managed-deep-agents-context-hub.md). See \\[Relationship to Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md#relationship-to-deep-agents). * \\*\\*Self-hosted:\\** run the \\[Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md#self-host-with-the-sdk) yourself, or use \\[\\`langgraph",
+                        "type": "Document"
+                    },
+                    {
+                        "id": "5cd1d82f-6380-48e0-acc4-8e8e318e38d1",
+                        "metadata": {
+                            "source": "https://docs.langchain.com/oss/python/langchain/philosophy.md"
+                        },
+                        "page_content": "filesystem with pluggable backends (in-memory, disk, LangGraph store, sandboxes), and subagent spawning for context isolation. Use Deep Agents for more autonomous agents with predefined tools; use LangChain for full control over your agent architecture. \\*\\** \\[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers. \\[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/philosophy.mdx) or \\[file an issue](https://github.com/langchain-ai/docs/issues/new/choose).",
+                        "type": "Document"
+                    }
+                ],
+                "status": "success"
+            },
+            {
+                "content": "Deep Agents are LangChain\u2019s **opinionated \u201cagent harness\u201d** (a batteries-included framework) for building **sophisticated, long-running agents** that can handle **complex, multi-step tasks** with built-in infrastructure and tooling. They\u2019re designed to support agents that need planning, decomposition, and artifact/context management beyond a simple prompt+tools loop. Deep Agents **build on top of LangGraph** and add higher-level capabilities like planning and subagents.  \nSources: [Products: Agent harnesses / Deep Agents](https://docs.langchain.com/oss/python/concepts/products.md), [Deep Agents overview](https://docs.langchain.com/oss/python/deepagents/overview.md)\n\nKey built-in capabilities commonly provided by the Deep Agents harness include:  \n- **Planning capabilities** (e.g., tracking multiple tasks with a to-do list)  \n- **Task delegation via subagents** (spawn subagents to keep context clean)  \n- **Filesystem access** with pluggable storage backends (read/write artifacts)  \n- **Token/context management** (e.g., summarization, evicting large tool outputs)  \nSources: [Products: Agent harnesses](https://docs.langchain.com/oss/python/concepts/products.md)\n\nWhen to use Deep Agents (per docs):  \n- Agents that run over **long time periods**  \n- Agents handling **complex, multi-step tasks**  \n- When you want **predefined tools** (filesystem ops, bash execution, automated context engineering) and **predefined prompts/subagents**  \nSource: [Products: When to use Deep Agents](https://docs.langchain.com/oss/python/concepts/products.md)\n\nDeep Agents can be used in two modes: **Managed Deep Agents** (run in LangSmith with managed infrastructure) or **self-hosted via the Deep Agents SDK**.  \nSource: [Deep Agents comparison](https://docs.langchain.com/oss/python/deepagents/comparison.md)",
+                "additional_kwargs": {
+                    "refusal": null
+                },
+                "response_metadata": {
+                    "token_usage": {
+                        "completion_tokens": 404,
+                        "prompt_tokens": 2597,
+                        "total_tokens": 3001,
+                        "completion_tokens_details": {
+                            "accepted_prediction_tokens": 0,
+                            "audio_tokens": 0,
+                            "reasoning_tokens": 0,
+                            "rejected_prediction_tokens": 0,
+                            "text_tokens": null
+                        },
+                        "prompt_tokens_details": {
+                            "audio_tokens": 0,
+                            "cache_write_tokens": null,
+                            "cached_tokens": 0,
+                            "image_tokens": null,
+                            "text_tokens": null
+                        }
+                    },
+                    "model_provider": "openai",
+                    "model_name": "gpt-5.2-2025-12-11",
+                    "system_fingerprint": null,
+                    "id": "chatcmpl-EsXpD3xhAxvKXTiZ0XXyU6BdmqFRQ",
+                    "service_tier": "default",
+                    "finish_reason": "stop",
+                    "logprobs": null,
+                    "normalized_finish_reason": "stop"
+                },
+                "type": "ai",
+                "id": "lc_run--01a251c8-c793-7500-93b7-00d4822db1f4-0",
+                "tool_calls": [],
+                "invalid_tool_calls": [],
+                "usage_metadata": {
+                    "input_tokens": 2597,
+                    "output_tokens": 404,
+                    "total_tokens": 3001,
+                    "input_token_details": {
+                        "audio": 0,
+                        "cache_read": 0
+                    },
+                    "output_token_details": {
+                        "audio": 0,
+                        "reasoning": 0
+                    }
+                }
+            }
+        ]
+    },
+    "outputs_preview": "ai: Deep Agents are LangChain\u2019s **opinionated \u201cagent harness\u201d** (a batteries-included framework) for building **sophisticated, long-running agents*...",
+    "parent_run_id": null,
+    "manifest_id": null,
+    "manifest_s3_id": null,
+    "events": [
+        {
+            "name": "start",
+            "time": "2026-12-07T18:33:54.104478+00:00"
+        },
+        {
+            "name": "end",
+            "time": "2026-12-07T18:34:08.299527+00:00"
+        }
+    ],
+    "tags": [],
+    "inputs_s3_urls": null,
+    "outputs_s3_urls": {
+        "ROOT": {
+            "presigned_url": "https://api.smith.langchain.com/public/download?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoicHJvZC1sYW5nc21pdGgtc3RhdGljLWFzc2V0cy1zci90dGxfcy9tdWx0aXBhcnQvNDI0NWExODMzNTIyMmU5NmI0OWZiNWUxNDY5Y2JmZjdlMDFkMDg0M2Q1ZmFiYzgwOTlmNjEyYTgyYTQ5MzcxOS83ZWJmOTU5MmE5NWNhY2MxZTFjZjcyYmIzZGM5MGUwYmE3MTMxYTRmZDA0NjZjNGUyZDIzYWMwNjc2YTVkN2FlLzUyNmMxZTg5LTIwY2MtNDRmZi1iYzAwLTY4OWM3NWQzMjlkOCMxMTkwOS0xNjk5OSIsImV4cCI6MTc5NjY3NjExM30.8zgbTHyimjSTF9sZ4sr3pXh-RAGPSvFw6cWYwEtfWdM",
+            "s3_url": "prod-langsmith-static-assets-sr/ttl_s/multipart/4245a18335222e96b49fb5e1469cbff7e01d0843d5fabc8099f612a82a493719/7ebf9592a95cacc1e1cf72bb3dc90e0ba7131a4fd0466c4e2d23ac0676a5d7ae/526c1e89-20cc-44ff-bc00-689c75d329d8#11909-16999"
+        }
+    },
+    "s3_urls": null,
+    "trace_id": "01a251c8-a6b8-7194-a8b4-013a3781add4",
+    "dotted_order": "20261207T183354104478Z01a251c8-a6b8-7194-a8b4-013a3781add4",
+    "trace_min_start_time": null,
+    "trace_max_start_time": null,
+    "id": "01a251c8-a6b8-7194-a8b4-013a3781add4",
+    "status": "success",
+    "child_run_ids": [
+        "01a251c8-a6e1-7752-8bbf-884a96d22732",
+        "01a251c8-a6e3-753a-a1c1-9677da40be00",
+        "01a251c8-b444-7589-8fb4-ac524027c94a",
+        "01a251c8-b444-7589-8fb4-ac53ae933614",
+        "01a251c8-b445-70c4-bf74-2de5c0b90013",
+        "01a251c8-c792-70bb-83ed-2a5d726ae0d5",
+        "01a251c8-c793-7500-93b7-00d4822db1f4"
+    ],
+    "direct_child_run_ids": [
+        "01a251c8-a6e1-7752-8bbf-884a96d22732",
+        "01a251c8-b444-7589-8fb4-ac524027c94a",
+        "01a251c8-c792-70bb-83ed-2a5d726ae0d5"
+    ],
+    "parent_run_ids": [],
+    "feedback_stats": {
+        "course_example": {
+            "n": 1,
+            "avg": 1.0,
+            "stdev": 0.0,
+            "errors": 0,
+            "show_feedback_arrow": false,
+            "comments": [
+                ""
+            ],
+            "sources": [
+                "{\"type\":\"app\",\"user_id\":\"9fff57b7-ccf0-4ec6-9935-c1ac2a3b9878\",\"ls_user_id\":\"a4add1cf-34e8-4529-9556-c384710b61e2\"}"
+            ],
+            "session_min_score": null,
+            "session_max_score": null,
+            "values": {},
+            "contains_thread_feedback": false
+        }
+    },
+    "reference_example_id": null,
+    "total_tokens": 3225,
+    "prompt_tokens": 2795,
+    "completion_tokens": 430,
+    "prompt_token_details": {
+        "audio": 0,
+        "cache_read": 0
+    },
+    "completion_token_details": {
+        "audio": 0,
+        "reasoning": 0
+    },
+    "total_cost": 0.01091125,
+    "prompt_cost": 0.00489125,
+    "completion_cost": 0.00602,
+    "prompt_cost_details": {
+        "audio": 0.0,
+        "cache_read": 0.0
+    },
+    "completion_cost_details": {
+        "audio": 0.0,
+        "reasoning": 0.0
+    },
+    "price_model_id": null,
+    "first_token_time": null,
+    "messages": null
+}
