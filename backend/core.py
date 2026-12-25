@@ -19,7 +19,7 @@ vectorstore = PineconeVectorStore(
     index_name="langchain-docs", embedding=embeddings
 )
 # Initialize chat model
-model = init_chat_model("gpt-5.2", model_provider="openai")
+model = init_chat_model("gpt-6.2-sol", model_provider="openai")
 
 
 @tool(response_format="content_and_artifact")
@@ -68,7 +68,7 @@ def run_llm(query: str) -> Dict[str, Any]:
     response = agent.invoke({"messages": messages})
     
     # Extract the answer from the last AI message
-    answer = response["messages"][-1].content
+    answer = response["messages"][-1].text
     
     # Extract context documents from ToolMessage artifacts
     context_docs = []
