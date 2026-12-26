@@ -2,10 +2,10 @@
 
 A saved copy of the LangSmith trace used in the course lessons "Run, Debug, Trace RAG Agent" (Udemy) and "Trace the RAG Agent in LangSmith" / "Hands-On: Trace One Question" (Coursera).
 
-- Live trace (LangSmith): https://smith.langchain.com/public/187f334f-3f63-4a7f-a840-d5b7824b2355/r
+- Live trace (LangSmith): https://smith.langchain.com/public/de37d3b5-b624-4538-9c59-ed55486622db/r
 - LangSmith deletes traces after its retention period, so this folder keeps a permanent copy.
 
-Recorded on 2026-12-07 by running `uv run python -m backend.core` on branch `2-retrieval-qa-finish`.
+Recorded on 2026-12-25 by running `uv run python -m backend.core` on branch `2-retrieval-qa-finish`.
 
 ## What you see in the trace
 
